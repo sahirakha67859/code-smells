@@ -1,0 +1,204 @@
+package lab;
+
+import java.io.*;
+import java.util.*;
+
+enum PaymentType {
+    CASH, CARD, BANK, OTHER
+}
+
+class User {
+    private String name;
+    private int age;
+    private int userType;
+
+    public User(String name, int age, int userType) {
+        this.name = name;
+        this.age = age;
+        this.userType = userType;
+    }
+
+    public String getName() { return name; }
+    public int getAge() { return age; }
+    public int getUserType() { return userType; }
+}
+
+class Order {
+    private User;
+    private int productId;
+    private int quantity;
+    private double price;
+    private String address;
+    private boolean urgent;
+    private String notes;
+    private Date orderDate;
+
+    public Order(User, int productId, int quantity, double price,
+                 String address, boolean urgent, String notes, Date orderDate) {
+        this.user = user;
+        this.productId = productId;
+        this.quantity = quantity;
+        this.price = price;
+        this.address = address;
+        this.urgent = urgent;
+        this.notes = notes;
+        this.orderDate = orderDate;
+    }
+
+    public User getUser() { return user; }
+    public int getProductId() { return productId; }
+    public int getQuantity() { return quantity; }
+    public double getPrice() { return price; }
+    public String getAddress() { return address; }
+    public boolean isUrgent() { return urgent; }
+    public String getNotes() { return notes; }
+    public Date getOrderDate() { return orderDate; }
+}
+
+class Logger {
+    private List<String> logs = new ArrayList<>();
+
+    public void log(String message) {
+        logs.add(message);
+    }
+
+    public void exportLogs(String fileName) {
+        try (FileWriter fw = new FileWriter(fileName)) {
+            for (String s : logs) fw.write(s + "\n");
+        } catch (IOException e) {
+            System.out.println("Log export error");
+        }
+    }
+}
+
+class PaymentProcessor {
+    private PaymentType;
+
+    public PaymentProcessor(PaymentType paymentType) {
+        this.paymentType = paymentType;
+    }
+
+    public void processPayment() {
+        System.out.println("Payment type: " + paymentType);
+    }
+}
+
+class DiscountCalculator {
+    public double applyDiscount(int userType, double bill) {
+        switch (userType) {
+            case 1 -> bill -= 10;
+            case 2 -> bill -= 2;
+            case 3 -> bill -= 1;
+        }
+        return bill;
+    }
+}
+
+class ShippingCalculator {
+    public int calculateShipping(int distance) {
+        if (distance < 10) return 50;
+        if (distance < 50) return 100;
+        if (distance < 100) return 150;
+        return 200;
+    }
+}
+
+class OrderManager {
+    private Logger;
+    private int baseA = 10;
+    private int baseB = 20;
+
+    public OrderManager(Logger logger) {
+        this.logger = logger;
+    }
+
+    public double processOrder(Order order, PaymentType paymentType) {
+        logger.log("Start:" + order.getUser().getName());
+
+        int qty = order.getQuantity();
+        if (order.isUrgent()) qty++;
+
+        if (qty <= 0 || order.getPrice() <= 0) {
+            System.out.println("Invalid quantity or price");
+        }
+
+        double total = qty * order.getPrice() + baseA + baseB;
+
+        
+        if (order.getUser().getUserType() == 1) total -= 5;
+        else if (order.getUser().getUserType() == 2) total += 5;
+
+       
+        try (FileWriter fw = new FileWriter("order_data.txt", true)) {
+            fw.write("U:" + order.getUser().getName() + " P:" + order.getProductId() + " T:" + total + "\n");
+        } catch (IOException e) {
+            System.out.println("Write error");
+        }
+
+        
+        PaymentProcessor pp = new PaymentProcessor(paymentType);
+        pp.processPayment();
+
+        printOrderReport(order, total);
+
+        logger.log("End:" + order.getUser().getName());
+
+        return total;
+    }
+
+    private void printOrderReport(Order order, double total) {
+        System.out.println("----- ORDER REPORT -----");
+        System.out.println("User: " + order.getUser().getName());
+        System.out.println("Product: " + order.getProductId());
+        System.out.println("Quantity: " + order.getQuantity());
+        System.out.println("Total: " + total);
+
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(order.getOrderDate());
+        String fullDate = cal.get(Calendar.DAY_OF_MONTH) + "/" +
+                (cal.get(Calendar.MONTH) + 1) + "/" +
+                cal.get(Calendar.YEAR);
+        System.out.println("Date: " + fullDate);
+
+        System.out.println("----- ORDER SUMMARY -----");
+        System.out.println("User: " + order.getUser().getName());
+        System.out.println("Total: " + total);
+    }
+}
+
+class Notifier {
+    public void notifyUser(String userName, String message) {
+        System.out.println("Notification for " + userName + ": " + message);
+    }
+}
+
+public class refactor {
+    public static void main(String[] args) {
+        Logger = new Logger();
+
+        User = new User("Ali", 25, 1);
+
+        Calendar cal = Calendar.getInstance();
+        cal.set(2025, 10, 12); // Month is 0-based
+        Order = new Order(user, 101, 2, 999.99, "Karachi", true, "Handle carefully", cal.getTime());
+
+        OrderManager om = new OrderManager(logger);
+        double total = om.processOrder(order, PaymentType.CASH);
+
+        DiscountCalculator dc = new DiscountCalculator();
+        double discounted = dc.applyDiscount(user.getUserType(), 5000);
+        System.out.println("Discounted total: " + discounted);
+
+        ShippingCalculator sc = new ShippingCalculator();
+        int shipping = sc.calculateShipping(35);
+        System.out.println("Shipping cost: " + shipping);
+
+        System.out.println("User: " + user.getName());
+        System.out.println("Age: " + user.getAge());
+
+        logger.exportLogs("logs.txt");
+
+        Notifier = new Notifier();
+        notifier.notifyUser(user.getName(), "Your order has been processed successfully!");
+    }
+}
